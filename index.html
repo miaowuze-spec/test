@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 生图 - 交互原型</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Research Pilot</div>
+    <nav class="menu">
+      <button class="menu-item">首页</button>
+      <button class="menu-item">可视化研究</button>
+      <button class="menu-item">智能研报</button>
+      <button class="menu-item">投研管理</button>
+      <div class="menu-item dropdown">
+        <button class="dropdown-toggle">飞研工具</button>
+        <div class="dropdown-menu">
+          <button class="dropdown-item">会议转译</button>
+          <button class="dropdown-item active">AI 生图</button>
+        </div>
+      </div>
+      <button class="menu-item">知识库</button>
+      <button class="menu-item">Agent Hub</button>
+      <button class="menu-item">Workflow</button>
+    </nav>
+    <div class="topbar-right">
+      <span class="avatar">RU</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel left-panel">
+      <h2>生图素材 <span class="required">*</span></h2>
+      <div class="material-actions" id="material-actions">
+        <label class="ghost-button" for="file-input">
+          上传文件
+          <span class="helper">支持上传word、ppt、pdf、excel、txt</span>
+        </label>
+        <input id="file-input" type="file" multiple hidden />
+        <button class="ghost-button" id="paste-text-btn">复制的文字</button>
+      </div>
+      <div class="text-insert" id="text-insert">
+        <button class="back-btn" id="text-back">返回</button>
+        <div class="text-box">
+          <textarea id="text-input" placeholder="在下方粘贴或输入文字内容"></textarea>
+          <button class="primary" id="insert-btn" disabled>插入</button>
+        </div>
+      </div>
+      <div class="upload-list" id="upload-list"></div>
+
+      <h2>生图风格</h2>
+      <div class="style-section">
+        <div class="style-block">
+          <label class="label">文案风格</label>
+          <div class="pill-group" id="copy-style">
+            <button class="pill" data-value="简版归纳">简版归纳</button>
+            <button class="pill active" data-value="详细解读">详细解读</button>
+            <button class="pill" data-value="公司推荐">公司推荐</button>
+          </div>
+        </div>
+        <div class="style-block">
+          <label class="label">比例</label>
+          <select id="ratio-select">
+            <option value="1:1">1：1</option>
+            <option value="2:3">2：3</option>
+            <option value="3:4">3：4</option>
+            <option value="4:3">4：3</option>
+            <option value="16:9" selected>16：9</option>
+            <option value="9:16">9：16</option>
+          </select>
+        </div>
+        <div class="style-block">
+          <label class="label">配色 <span class="subtle" id="color-count">(0/3)</span></label>
+          <div class="color-row">
+            <div class="color-list" id="color-list"></div>
+            <button class="color-add" id="color-add">+</button>
+          </div>
+          <div class="color-picker" id="color-picker">
+            <div class="picker-header">选择配色（最多三种）</div>
+            <div class="picker-body">
+              <input type="color" id="color-input" value="#6A5CFF" />
+              <button class="primary" id="add-color">添加</button>
+            </div>
+            <div class="preset-title">配色组合</div>
+            <div class="preset-list" id="preset-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <h2>AI 生图要求</h2>
+      <textarea class="requirement" id="requirement" placeholder="指定标题、风格、颜色或其他重点需求"></textarea>
+
+      <button class="generate" id="generate-btn">生成图片</button>
+    </section>
+
+    <section class="panel right-panel">
+      <div class="tabs">
+        <button class="tab" data-tab="square">绘图广场</button>
+        <button class="tab active" data-tab="gallery">我的图库</button>
+      </div>
+
+      <div class="tab-content" id="square">
+        <div class="gallery-grid" id="square-grid"></div>
+      </div>
+      <div class="tab-content active" id="gallery">
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal" id="preview-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close">×</button>
+      <div class="modal-toolbar">
+        <button class="ghost-button" id="zoom-in">放大</button>
+        <button class="ghost-button" id="zoom-out">缩小</button>
+        <button class="ghost-button" id="zoom-fit">自适应</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-image" alt="预览" />
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
